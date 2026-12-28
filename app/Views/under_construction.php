@@ -3,6 +3,7 @@
 
 <?php require_once(__DIR__ . '/common/head.php'); ?>
 
+<?php $navBase = base_url(); $navActive = 'tutorials'; ?>
 <?php require_once(__DIR__ . '/common/header.php'); ?>
 
 <section class="soon">

@@ -3,6 +3,7 @@
 
 <?php require_once(__DIR__ . '/common/head.php'); ?>
 
+<?php $navBase = ''; $navActive = 'home'; ?>
 <?php require_once(__DIR__ . '/common/header.php'); ?>
 
 <!--================ Hero =================-->
@@ -16,7 +17,7 @@
       <?php endif; ?>
       <div class="pill"><b></b> Open to new projects · Atlanta, GA</div>
       <h1 class="sora">Software that<br>people <span class="grad">love to use.</span></h1>
-      <p class="lead">I'm <strong style="color:var(--ink);font-weight:600">Ortiv Inga</strong>, a Senior Applications Developer. I build full-stack apps, APIs and cloud systems for healthcare, education and the web.</p>
+      <p class="lead">I'm <strong style="color:var(--ink);font-weight:600">Ortiv Inga</strong>, a Software Engineer. I build full-stack apps, APIs and cloud systems for healthcare, education and the web.</p>
       <div class="cta">
         <a class="btn btn-main" href="<?= base_url('uploads/' . $cv) ?>" target="_blank">View my résumé <span>↗</span></a>
         <a class="btn btn-glass" href="#projects">Explore projects</a>
