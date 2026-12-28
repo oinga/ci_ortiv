@@ -1,74 +1,44 @@
-<!--================Footer Area =================-->
-<footer id="contact" class="footer_area p_120">
-    <div class="container">
-        <div class="row footer_inner">
-            <div class="col-lg-5 col-sm-6">
-                <aside class="f_widget ab_widget">
-                    <div class="f_title">
-                        <h3>Want to work together?</h3>
-                    </div>
-                    <p>I'm always on the lookout for talented developers and IT professionals to collaborate with on exciting projects. Feel free to reach out if you're interested in partnering!</p>
-                    <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-                </aside>
-            </div>
-            <div class="col-lg-5 col-sm-6">
-                <aside class="f_widget news_widget">
-                <div class="f_title">
-                        <h3>Get in Touch</h3>
-                    </div>
-                    <p>Leave your email and a message, and I'll get in touch with you soon!</p>
-                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#msgMeModal">Message Me</button>
-                    <?php require_once(__DIR__ . '/modal/messageMeModal.php'); ?>
-                </aside>
-            </div>
-            <div class="col-lg-2">
-                <aside class="f_widget social_widget">
-                    <div class="f_title">
-                        <h3>Follow Me</h3>
-                    </div>
-                    <p>My Social</p>
-                    <ul class="list">
-                        <li><a href="https://www.linkedin.com/in/ortiv-inga" target="_blank"><i class="fa fa-linkedin"></i></a></li>
-                        <li><a href="https://github.com/oinga" target="_blank"><i class="fa fa-github"></i></a></li>
-                    </ul>
-                </aside>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-12 text-center">
-                <br />
-                Copyright &copy;<script>
-                    document.write(new Date().getFullYear());
-                </script> All rights reserved | Ortiv.com
-            </div>
-        </div>
+<!--================ Footer =================-->
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Ortiv Inga · ortiv.com</span>
+    <div class="links">
+      <a href="https://github.com/oinga" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/ortiv-inga/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:ortiv@programmer.net">Atlanta, GA</a>
     </div>
+  </div>
 </footer>
-<!--================End Footer Area =================-->
 
+<?php require_once(__DIR__ . '/modal/messageMeModal.php'); ?>
 
-
-
-
-
-
-<!-- Optional JavaScript -->
-<!-- jQuery first, then Popper.js, then Bootstrap JS -->
-<script src="<?php echo base_url('assets/js/jquery-3.3.1.min.js'); ?>"></script>
-<script src="<?php echo base_url('assets/js/popper.js'); ?>"></script>
-<script src="<?php echo base_url('assets/js/bootstrap.min.js'); ?>"></script>
-<script src="<?php echo base_url('assets/js/stellar.js'); ?>"></script>
-<script src="<?php echo base_url('assets/vendors/lightbox/simpleLightbox.min.js'); ?>"></script>
-<script src="<?php echo base_url('assets/vendors/nice-select/js/jquery.nice-select.min.js'); ?>"></script>
-<script src="<?php echo base_url('assets/vendors/isotope/imagesloaded.pkgd.min.js'); ?>"></script>
-<script src="<?php echo base_url('assets/vendors/isotope/isotope.pkgd.min.js'); ?>"></script>
-<script src="<?php echo base_url('assets/vendors/owl-carousel/owl.carousel.min.js'); ?>"></script>
-<script src="<?php echo base_url('assets/vendors/popup/jquery.magnific-popup.min.js'); ?>"></script>
-<script src="<?php echo base_url('assets/js/jquery.ajaxchimp.min.js'); ?>"></script>
-<script src="<?php echo base_url('assets/vendors/counter-up/jquery.waypoints.min.js'); ?>"></script>
-<script src="<?php echo base_url('assets/vendors/counter-up/jquery.counterup.min.js'); ?>"></script>
-<script src="<?php echo base_url('assets/js/mail-script.js'); ?>"></script>
-<script src="<?php echo base_url('assets/js/theme.js'); ?>"></script>
+<script>
+  (function () {
+    var y = document.getElementById('yr');
+    if (y) y.textContent = new Date().getFullYear();
+    var nav = document.getElementById('siteNav');
+    var toggle = document.getElementById('navToggle');
+    if (nav && toggle) {
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      nav.querySelectorAll('.navlinks a').forEach(function (a) {
+        a.addEventListener('click', function () { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); });
+      });
+    }
+    var modal = document.getElementById('msgMeModal');
+    function openModal() { if (modal) modal.classList.add('open'); }
+    function closeModal() { if (modal) modal.classList.remove('open'); }
+    document.querySelectorAll('[data-open-modal]').forEach(function (b) { b.addEventListener('click', openModal); });
+    if (modal) {
+      modal.querySelectorAll('[data-close-modal]').forEach(function (b) { b.addEventListener('click', closeModal); });
+      var backdrop = modal.querySelector('.modal-backdrop');
+      if (backdrop) backdrop.addEventListener('click', closeModal);
+    }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+  })();
+</script>
 </body>
 
 </html>

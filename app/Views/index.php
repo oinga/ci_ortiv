@@ -1,324 +1,181 @@
 <!doctype html>
 <html lang="en">
 
-<!--================ Head =================-->
 <?php require_once(__DIR__ . '/common/head.php'); ?>
 
-<!--================ Header =================-->
 <?php require_once(__DIR__ . '/common/header.php'); ?>
 
-
-<!--================Welcome Banner Area =================-->
-<section id="home" class="home_banner_area">
-  <div class="container box_1620">
-    <div class="banner_inner d-flex align-items-center">
-      <div class="banner_content">
-        <div class="media">
-          <div class="d-flex">
-            <img src="<?php echo base_url('assets/img/284n5478gv63b-04.jpg'); ?>" alt="">
-          </div>
-          <div class="media-body">
-            <div class="personal_text">
-              <?php if (session()->has('forwarding')) : ?>
-                <div class="alert alert-info">
-                  <?php echo session('forwarding'); ?>
-                </div>
-              <?php endif; ?>
-              <div class="personal_text">
-                <?php if (session()->has('message')) : ?>
-                  <div class="alert alert-info">
-                    <?php echo session('message'); ?>
-                  </div>
-                <?php endif; ?>
-                <h6>Hello everyone! I am</h6>
-                <h3>
-                  Ortiv Inga
-                  <a href="<?= base_url('uploads/' . $cv); ?>" target="_blank" class="btn btn-primary" style="margin-left: 10px;">View My Résumé</a>
-                </h3>
-                <h4>Software Engineer</h4>
-                <p>Welcome to my page! I am a Software engineer who enjoys building applications for the Information Technology sector. I enjoy combining my passion for learning, working on a team, and exercising my software development skills, to better serve clients and continue to build personalized applications.</p>
-                <ul class="list basic_info">
-                  <!-- <li><a href="#"><i class="lnr lnr-calendar-full"></i> November, 7th 1983</a></li> -->
-                  <!-- <li><a href="mailto:ortiv@programmer.net"><i class="lnr lnr-envelope"></i> ortiv@programmer.net</a> -->
-                  <li><a href="#"><i class="lnr lnr-home"></i>Atlanta, Georgia</a></li>
-                </ul>
-                <ul class="list personal_social">
-                  <li><a href="https://github.com/oinga" target="_blank"><i class="fa fa-github"></i></a></li>
-                  <li><a href="https://www.linkedin.com/in/ortiv-inga/" target="_blank"><i class="fa fa-linkedin"></i></a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
+<!--================ Hero =================-->
+<section id="home" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <?php if (session()->has('message')) : ?>
+        <div class="flash"><?= session('message') ?></div>
+      <?php elseif (session()->has('forwarding')) : ?>
+        <div class="flash"><?= session('forwarding') ?></div>
+      <?php endif; ?>
+      <div class="pill"><b></b> Open to new projects · Atlanta, GA</div>
+      <h1 class="sora">Software that<br>people <span class="grad">love to use.</span></h1>
+      <p class="lead">I'm <strong style="color:var(--ink);font-weight:600">Ortiv Inga</strong>, a Senior Applications Developer. I build full-stack apps, APIs and cloud systems for healthcare, education and the web.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="<?= base_url('uploads/' . $cv) ?>" target="_blank">View my résumé <span>↗</span></a>
+        <a class="btn btn-glass" href="#projects">Explore projects</a>
+      </div>
+      <div class="trust">
+        <div class="avatars">
+          <span style="background:#8b7bff">C#</span><span style="background:#4fe3c1">Py</span><span style="background:#ff9a7b">PHP</span><span style="background:#f2c15c">SQL</span>
         </div>
+        <span>10+ years across the full stack</span>
       </div>
     </div>
-</section>
-<!--================End Welcome Area =================-->
-
-
-<!--================My Tabs Area =================-->
-<section id="projects" class="mytabs_area p_120">
-  <div class="container">
-    <div class="main_title">
-      <h2>Recent Projects</h2>
-    </div>
-
-    <div class="feature_inner row"> 
-        <div class="col-lg-4 col-md-6">
-          <div class="feature_item">
-            <!-- <i class="flaticon-city"></i> -->
-            <a href="https://github.com/oinga/ECOMSILVER" target="_blank">
-            <img class="backend-coding" src="<?php echo base_url('assets/img/browser.png'); ?>" style="width: 30%; margin-bottom: 35px;" alt="back-endcoding"></a>
-            </a>
-            <h4>ECOMSILVER Educational Project</h4>
-            <p>An ongoing web application project designed to teach students how to apply the Software Development Life Cycle (SDLC) in creating scalable and robust web applications.</p>
-          </div>
-        </div>      
-      
-
-        <div class="col-lg-4 col-md-6">
-          <div class="feature_item">
-            <!-- <i class="flaticon-city"></i> -->
-            <a href="https://github.com/oinga/my_tennis_club" target="_blank">
-            <img class="backend-coding" src="<?php echo base_url('assets/img/framework.png'); ?>" style="width: 30%; margin-bottom: 35px;" alt="back-endcoding"></a>
-            </a>
-            <h4>Django Tutorial Application</h4>
-            <p>A Django-based web application designed to teach students how to use the Django framework. It provides hands-on experience with core Django concepts such as models, views, templates, and PostgreSQL integration.</p>
-          </div>
-        </div>     
-               
-        <div class="col-lg-4 col-md-6">
-          <div class="feature_item">
-            <!-- <i class="flaticon-city"></i> -->
-            <a href="https://github.com/oinga/Foodie-Catalog" target="_blank">
-            <img class="backend-coding" src="<?php echo base_url('assets/img/framework.png'); ?>" style="width: 30%; margin-bottom: 35px;" alt="back-endcoding"></a>
-            </a>
-            <h4>Restaurant Catalog</h4>
-            <p>A capstone project for the Full Stack Developer Nanodegree at Udacity. It’s a restaurant management application built using OAuth 2.0 for authentication, the Flask microframework for backend development, and SQLite for database management.</p>
-          </div>
-        </div>         
-
-        <div class="col-lg-4 col-md-6">
-          <div class="feature_item">
-            <!-- <i class="flaticon-city"></i> -->
-            <a href="https://github.com/oinga/FlaskAPI" target="_blank">
-            <img class="backend-coding" src="<?php echo base_url('assets/img/api.png'); ?>" style="width: 30%; margin-bottom: 35px;" alt="back-endcoding"></a>
-            </a>
-            <h4>Flask API</h4>
-            <p>This is an independent project to built to explore and showcase the capabilities of the Python Flask framework.</p>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6">
-          <div class="feature_item">
-            <!-- <i class="flaticon-city"></i> -->
-            <a href="https://github.com/oinga/FastAPI" target="_blank">
-            <img class="backend-coding" src="<?php echo base_url('assets/img/api.png'); ?>" style="width: 30%; margin-bottom: 35px;" alt="back-endcoding"></a>
-            </a>
-            <h4>Fast API</h4>
-            <p>This independent project explores the Python FastAPI library.</p>
-          </div>
-        </div>         
-    
-  </div>
-</section>
-<!--================End My Tabs Area =================-->
-
-<!--================Feature Area =================-->
-<section id="portfolio" class="feature_area p_120">
-  <div class="container">
-    <div class="main_title">
-      <h2>What I Can Offer You</h2>
-      <p>I offer expertise in full-stack development, seamlessly integrating backend and frontend technologies, leveraging cloud computing, developing robust APIs, and managing databases to deliver scalable and efficient software solutions.</p>
-    </div>
-    <div class="feature_inner row">
-      <div class="col-lg-4 col-md-6">
-        <div class="feature_item">
-          <!-- <i class="flaticon-city"></i> -->
-          <img class="backend-coding" src="<?php echo base_url('assets/img/backend-coding.png'); ?>" style="width: 30%; margin-bottom: 35px;" alt="back-endcoding">
-          <h4>Backend Development</h4>
-          <p>Backend development, including server-side logic, database management, and API design, ensuring high performance and security. I specialize in building scalable, maintainable architectures that support seamless user experiences.</p>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="feature_item">
-          <!-- <i class="flaticon-skyline"></i> -->
-          <img class="dbm" src="<?php echo base_url('assets/img/dbm.png'); ?>" style="width: 30%; margin-bottom: 35px;" alt="dbm">
-          <h4>Database Management</h4>
-          <p>Database management, including design, optimization, and maintenance, ensuring data integrity and performance. I excel at a 'Database First' approaches, creating scalable, efficient solutions that enhance application functionality.</p>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="feature_item">
-          <!-- <i class="flaticon-sketch"></i> -->
-          <img class="dbm" src="<?php echo base_url('assets/img/cloud-computing.png'); ?>" style="width: 30%; margin-bottom: 35px;" alt="cloud-computing">
-          <h4>Cloud Computing</h4>
-          <p>Cloud computing expertise, including deployment, scaling, and management of cloud resources, ensuring optimal performance and cost-efficiency. I excel at providing per-specification consultation and designing scalable solutions that leverage cloud technologies to meet business needs.</p>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
-        <div class="feature_item">
-          <!-- <i class="flaticon-sketch"></i> -->
-          <img class="dbm" src="<?php echo base_url('assets/img/Integrations.png'); ?>" style="width: 30%; margin-bottom: 35px;" alt="integrations">
-          <h4>Integrations</h4>
-          <p>Seamless integration of diverse systems, such as API development, third-party service connections, and database synchronization, ensuring they work together efficiently. I excel at connecting APIs and services to create cohesive, scalable solutions.</p>
+    <div class="hero-card">
+      <span class="orb o1"></span><span class="orb o2"></span>
+      <div class="hero-photo">
+        <img src="<?= base_url('assets/img/284n5478gv63b-04.jpg') ?>" alt="Ortiv Inga">
+        <div class="card-info">
+          <div><b>Ortiv Inga</b><small>Senior Applications Developer</small></div>
+          <div class="badge"><b>10+</b><br>years</div>
         </div>
       </div>
     </div>
   </div>
 </section>
-<!--================End Feature Area =================-->
 
-<!--================What I'm Up To Area =================-->
-<section id="elements" class="home_gallery_area p_120">
-  <div class="container">
-    <div class="main_title">
-      <h2>What I'm up to</h2>
-      <p>Below are some of the exciting projects and initiatives I'm currently involved in.</p>
+<!--================ Metrics =================-->
+<div class="wrap metrics">
+  <div class="metrics-grid">
+    <div class="metric"><b class="grad">10+</b><span>Years of coding</span></div>
+    <div class="metric"><b class="grad">46</b><span>Professional projects</span></div>
+    <div class="metric"><b class="grad">32</b><span>Personal projects</span></div>
+    <div class="metric"><b class="grad">100%</b><span>Backend focus</span></div>
+  </div>
+</div>
+
+<!--================ Projects =================-->
+<section id="projects">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow mono">// Selected work</div>
+        <h2 class="sora">Recent <span class="grad">projects</span></h2>
+      </div>
+      <p>Open-source tools and teaching projects. Each one solves a real problem and teaches a real skill.</p>
     </div>
-    <div class="isotope_fillter">
-      <ul class="gallery_filter list">
-        <li class="active" data-filter="*"><a href="#">All</a></li>
-        <li data-filter=".education"><a href="#">Education</a></li>
-        <li data-filter=".teach"><a href="#">Teaching</a></li>
-        <li data-filter=".creative"><a href="#">Professional</a></li>
-        <!-- <li data-filter=".design"><a href="#">Printing</a></li> -->
-      </ul>
+    <div class="bento">
+      <a class="card c4" href="https://github.com/oinga/ECOMSILVER" target="_blank">
+        <span class="glow g-violet"></span>
+        <div class="top"><span class="chip">Education · Web app</span><span class="go">↗</span></div>
+        <h3>ECOMSILVER Educational Project</h3>
+        <p>A live web application that teaches students to apply the Software Development Life Cycle. Students plan, build and ship scalable software together.</p>
+        <div class="tags"><span>SDLC</span><span>Web app</span><span>Team project</span></div>
+      </a>
+      <a class="card c2" href="https://github.com/oinga/my_tennis_club" target="_blank">
+        <span class="glow g-mint"></span>
+        <div class="top"><span class="chip">Django</span><span class="go">↗</span></div>
+        <h3>Django Tutorial App</h3>
+        <p>Hands-on Django lessons: models, views, templates and PostgreSQL.</p>
+        <div class="tags"><span>Python</span><span>Django</span><span>PostgreSQL</span></div>
+      </a>
+      <a class="card c2" href="https://github.com/oinga/FastAPI" target="_blank">
+        <span class="glow g-peach"></span>
+        <div class="top"><span class="chip">FastAPI</span><span class="go">↗</span></div>
+        <h3>FastAPI Playground</h3>
+        <p>An independent project on fast routes, typed schemas and clean API design.</p>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>REST</span></div>
+      </a>
+      <a class="card c2" href="https://github.com/oinga/Foodie-Catalog" target="_blank">
+        <span class="glow g-violet"></span>
+        <div class="top"><span class="chip">Capstone · Udacity</span><span class="go">↗</span></div>
+        <h3>Restaurant Catalog</h3>
+        <p>OAuth 2.0 sign-in, a Flask backend and SQLite storage for a menu manager.</p>
+        <div class="tags"><span>Flask</span><span>OAuth 2.0</span><span>SQLite</span></div>
+      </a>
+      <a class="card c2" href="https://github.com/oinga/FlaskAPI" target="_blank">
+        <span class="glow g-mint"></span>
+        <div class="top"><span class="chip">Python · API</span><span class="go">↗</span></div>
+        <h3>Flask API</h3>
+        <p>An independent project built to explore and show what Flask can do.</p>
+        <div class="tags"><span>Flask</span><span>REST</span></div>
+      </a>
     </div>
   </div>
-  <div class="container">
-    <div class="gallery_f_inner row imageGallery1">
-      <div class="col-lg-4 col-md-4 col-sm-6 education">
-        <div class="h_gallery_item">
-          <div class="g_img_item">
-            <!-- <img class="img-fluid" src="<?php //echo base_url('img/gallery/project-1.jpg'); 
-                                              ?>" alt=""> -->
-            <img src="<?php echo base_url('assets/img/artificial-intelligence.png'); ?>" style="width: 30%; margin-bottom: 35px;" alt="artificial-intelligence"></a>
-          </div>
-          <div class="g_item_text">
-            <h4>Machine Learning</h4>
-            <p><strong>Independent Study</strong></p>
-            <p style="text-align: left; margin-top: 10px;">I am currently collaborating with fellow UoPeople Master’s students, writing and anlyzing code that implements various deep learning neural networks. Including but not limited to Hidden Markov Models and Transformer Models. Our work explores a range of architectures and techniques to tackle diverse challenges in machine learning.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-4 col-sm-6 teach">
-        <div class="h_gallery_item">
-          <div class="g_img_item">
-            <!-- <img class="img-fluid" src="<?php //echo base_url('img/gallery/project-2.jpg'); 
-                                              ?>" alt=""> -->
-            <img src="<?php echo base_url('assets/img/mentorship.png'); ?>" style="width: 30%; margin-bottom: 35px;" alt="mentorship"></a>
-          </div>
-          <div class="g_item_text">
-            <h4>Mentoring</h4>
-            <p><strong>Volunteer Work</strong></p>
-            <p style="text-align: left; margin-top: 10px;">I am currently mentoring students in basic coding structures, including HTML, Python, and PHP. My focus is on helping them become acclimated to popular languages, frameworks, and design principles, providing a solid foundation for their development skills.</p>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 col-md-4 col-sm-6 manipul creative design print">
-        <div class="h_gallery_item">
-          <div class="g_img_item">
-            <img class="img-fluid" src="<?php //echo base_url('img/gallery/project-3.jpg'); 
-                                        ?>" alt="">
-            <img src="<?php echo base_url('assets/img/consultation.png'); ?>" style="width: 30%; margin-bottom: 35px;" alt="consultation"></a>
-          </div>
-          <div class="g_item_text">
-            <h4>Consulting</h4>
-            <p><strong>Client Project</strong></p>
-            <p style="text-align: left; margin-top: 10px;">I am currently consulting with client to provide insights on healthcare analytical data. Additionally, I am implementing and advising them on next best steps for current applications and integrations, aiming to enhance procedural outcomes and foster stronger relationships with their clients.</p>
-          </div>
-        </div>
-      </div>
-    </div>
 </section>
-<!--================End What I'm Up To Area =================-->
 
-<!--================About Me Area =================-->
-<section id="about" class="feature_area p_120">
-  <div class="container">
-    <div class="row welcome_inner">
-      <div class="col-lg-6">
-        <div class="welcome_text">
-          <h4>About Me</h4>
-          <div class="container">
-            <p class="mb-4">
-              Though I did not pursue my bachelor’s degree in Computer Science, my journey took an unexpected turn when I discovered my true passion for coding. It all began with a freelance project for a law firm in Connecticut, where I was tasked with creating their website. This experience ignited a new direction in my career, leading me to become a professional software engineer.
-            </p>
-
-            <p class="mb-4">
-              With over 10 years of programming experience, I am a Senior Applications Developer for Emory University's School of Medicine. I've navigated through various technologies, starting from DOS 6.22 and advancing to C#. I’ve also earned a Full Stack certification from Udacity and a Master’s in Information Technology from UoPeople. My diverse background and willingness to learn, fuel my enthusiasm for developing innovative software solutions.
-            </p>
-          </div>
-
-          <div class="row">
-            <div class="col-md-4">
-              <div class="wel_item">
-                <i class="lnr lnr-book"></i>
-                <h4>32</h4>
-                <p>Total Personal Projects</p>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="wel_item">
-                <i class="lnr lnr-users"></i>
-                <h4>46</h4>
-                <p>Total Professional Projects</p>
-              </div>
-            </div>
-          </div>
-        </div>
+<!--================ Services =================-->
+<section id="services" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow mono">// Services</div>
+        <h2 class="sora">What I can <span class="grad">do for you</span></h2>
       </div>
-      <div class="col-lg-6">
-        <div class="tools_expert">
-          <div class="skill_main">
-            <div class="skill_item">
-              <h4>Backend Development <span class="counter">100</span>%</h4>
-              <div class="progress_br">
-                <div class="progress">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div>
-            </div>
-            <div class="skill_item">
-              <h4>Frontend Development <span class="counter">80</span>%</h4>
-              <div class="progress_br">
-                <div class="progress">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div>
-            </div>
-            <div class="skill_item">
-              <h4>Cloud Computing <span class="counter">70</span>%</h4>
-              <div class="progress_br">
-                <div class="progress">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div>
-            </div>
-            <div class="skill_item">
-              <h4>Integrations <span class="counter">90</span>%</h4>
-              <div class="progress_br">
-                <div class="progress">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div>
-            </div>
-            <div class="skill_item">
-              <h4>Database Administration <span class="counter">80</span>%</h4>
-              <div class="progress_br">
-                <div class="progress">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <p>End-to-end delivery, from the database up to the browser and out to the cloud.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="ico i1"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+        <h3>Backend Development</h3>
+        <p>Server logic, API design and data access. Fast, secure and easy to maintain.</p>
+      </div>
+      <div class="svc">
+        <div class="ico i2"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+        <h3>Database Management</h3>
+        <p>A database-first approach: solid schemas, tuned queries and data you can trust.</p>
+      </div>
+      <div class="svc">
+        <div class="ico i3"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A4 4 0 0 1 17.5 18H7z"/></svg></div>
+        <h3>Cloud Computing</h3>
+        <p>Deploy, scale and manage your cloud resources. Right-sized and cost-aware.</p>
+      </div>
+      <div class="svc">
+        <div class="ico i4"><svg viewBox="0 0 24 24"><path d="M8 7H5a2 2 0 0 0-2 2v3M16 7h3a2 2 0 0 1 2 2v3M8 17H5a2 2 0 0 1-2-2v-3M16 17h3a2 2 0 0 0 2-2v-3"/><path d="M12 3v18"/></svg></div>
+        <h3>Integrations</h3>
+        <p>Connect APIs, third-party services and databases into one smooth system.</p>
       </div>
     </div>
   </div>
 </section>
-<!--================End About Me Area =================-->
+
+<!--================ About =================-->
+<section id="about" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow mono">// About</div>
+        <h2 class="sora">The person behind <span class="grad">the code</span></h2>
+      </div>
+    </div>
+    <div class="about">
+      <div class="about-card">
+        <div class="quote">"My first coding job was a law firm website. It changed my whole career."</div>
+        <p>I'm a Senior Applications Developer at Emory University's School of Medicine. I started on DOS 6.22 and moved forward to C#. Along the way I earned a Full Stack certificate from Udacity and a Master's in Information Technology from UoPeople.</p>
+        <p>I still love to learn. That is why I study machine learning, mentor new developers and advise clients on data.</p>
+      </div>
+      <div class="now-card">
+        <div class="eyebrow mono" style="margin:6px 0 2px">// What I'm up to</div>
+        <div class="now-item"><span class="n" style="background:linear-gradient(135deg,#8b7bff,#5b45e0)">🧠</span><div><small>Independent study</small><h4>Machine Learning</h4><p>Writing and testing deep learning models with UoPeople classmates: Hidden Markov Models and transformer models.</p></div></div>
+        <div class="now-item"><span class="n" style="background:linear-gradient(135deg,#4fe3c1,#1f9f86)">🤝</span><div><small>Volunteer work</small><h4>Mentoring</h4><p>Teaching HTML, Python and PHP basics to new developers, plus the frameworks and design ideas behind them.</p></div></div>
+        <div class="now-item"><span class="n" style="background:linear-gradient(135deg,#ff9a7b,#e0603f)">📊</span><div><small>Client project</small><h4>Consulting</h4><p>Advising a healthcare client on analytics data, app integrations and better results for their clients.</p></div></div>
+        <div class="now-item"><span class="n" style="background:linear-gradient(135deg,#f2c15c,#d18f1f)">⚙️</span><div><small>Toolbox</small><h4>C# · PHP · Python · SQL</h4><p>CodeIgniter 4, Django, Flask, FastAPI, Docker, Northflank and REST APIs.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--================ CTA =================-->
+<div class="wrap cta-wrap" id="contact">
+  <div class="cta-box">
+    <div>
+      <div class="eyebrow mono" style="color:#fff">// Contact</div>
+      <h2 class="sora">Have an idea?<br>Let's build it.</h2>
+      <p>Send a short message. I reply to every serious request.</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-main" type="button" data-open-modal>Message me →</button>
+      <a class="btn btn-glass" href="<?= base_url('uploads/' . $cv) ?>" target="_blank">View my résumé ↗</a>
+    </div>
+  </div>
+</div>
 
 <?php require_once(__DIR__ . '/common/footer.php'); ?>
 

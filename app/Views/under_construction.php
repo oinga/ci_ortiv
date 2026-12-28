@@ -1,28 +1,22 @@
+<!doctype html>
+<html lang="en">
 
-<!--================ Head =================-->
 <?php require_once(__DIR__ . '/common/head.php'); ?>
 
-<!--================ Header =================-->
-<?php require_once(__DIR__ . '/common/header_under_construction.php'); ?>
+<?php require_once(__DIR__ . '/common/header.php'); ?>
 
-<!--================Home Banner Area =================-->
-<section id="home" class="home_banner_area">
-  <div class="container box_1620">
-    <div class="row align-items-center">
-      <div class="col-lg-6 text-center text-lg-start mb-4 mb-lg-0">
-        <img src="<?php echo base_url('assets/img/ortiv_mock3.jpg'); ?>" alt="Under Construction" class="img-fluid" style="max-height: 35vh;">
-      </div>
-      <div class="col-lg-6">
-        <div class="personal_text">
-          <?php if (session()->has('message')) : ?>
-            <div class="alert alert-info">
-              <?php echo session('message'); ?>
-            </div>
-          <?php endif; ?>
-          <h6 class="text-center text-lg-start">Stay Tuned!</h6>
-          <h3 class="text-center text-lg-start">This Page is Under Construction</h3>
-          <h4 class="text-center text-lg-start">We'll be back soon with something amazing.</h4>
-        </div>
+<section class="soon">
+  <div class="wrap">
+    <div class="inner">
+      <?php if (session()->has('message')) : ?>
+        <div class="flash" style="margin-bottom:24px;"><?= session('message') ?></div>
+      <?php endif; ?>
+      <div class="pill"><b></b> Coming soon</div>
+      <h1 class="sora">Tutorials are<br><span class="grad">on the way.</span></h1>
+      <p>This section is still being built. Check back soon for hands-on coding lessons and notes.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="<?= base_url() ?>">Back home →</a>
+        <button class="btn btn-glass" type="button" data-open-modal>Message me</button>
       </div>
     </div>
   </div>
@@ -30,3 +24,4 @@
 
 <?php require_once(__DIR__ . '/common/footer.php'); ?>
 
+</html>
